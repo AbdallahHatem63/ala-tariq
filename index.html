@@ -5588,22 +5588,22 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
       new THREE.MeshBasicMaterial({ map: stx, side: THREE.DoubleSide }));
     sign.position.copy(at(30.6, 7.6)); sign.rotation.y = Math.PI / 2 - a; world.add(sign);
     // مظلة على المدخل
-    var canopy = new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.32, 5.2),
+    var canopy = new THREE.Mesh(new THREE.BoxGeometry(13.0, 0.30, 4.0),
       new THREE.MeshLambertMaterial({ color: 0x6b7278 }));
-    canopy.position.copy(at(26.4, 5.9));
+    canopy.position.copy(at(27.8, 6.35));
     canopy.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a));
     canopy.castShadow = true; world.add(canopy);
-    [-6.6, 6.6].forEach(function (o2) {
+    [-5.4, 5.4].forEach(function (o2) {
       var pst = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 5.2, 8),
         new THREE.MeshLambertMaterial({ color: 0x9aa0a6 }));
       pst.position.copy(new THREE.Vector3(
-        Math.cos(a) * (R - 24.2) + tx0 * o2, 2.6, Math.sin(a) * (R - 25.6) + tz0 * o2));
+        Math.cos(a) * (R - 26.4) + tx0 * o2, 3.1, Math.sin(a) * (R - 27.2) + tz0 * o2));
       world.add(pst);
     });
     // رامب/حفرة الصيانة + خطوط تحذير
-    var ramp = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.22, 3.6),
+    var ramp = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.18, 3.0),
       new THREE.MeshLambertMaterial({ color: 0x55595e }));
-    ramp.position.copy(at(21.9, 0.11)); ramp.receiveShadow = true;
+    ramp.position.copy(at(21.7, 0.09)); ramp.receiveShadow = true;
     ramp.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); world.add(ramp);
     var hz = makeCanvas(128, 128), hx = hz.getContext('2d');
     hx.fillStyle = '#f0c000'; hx.fillRect(0, 0, 128, 128);
