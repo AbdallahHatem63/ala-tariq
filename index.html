@@ -4485,7 +4485,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
     dawn:  { top: 0x86aad2, hor: 0xffdcb0, fog: 0xf2ddbe, sun: 0xffd6a2, sunI: 0.72, sunPos: [520, 130, -430], hs: 0xbcd4ee, hg: 0x9c8b6d, hi: 0.55, amb: 0.26, sa: 0.7 },
     noon:  { top: 0x4f8fd0, hor: 0xf3e2bc, fog: 0xe9d8b6, sun: 0xfff4dc, sunI: 1.18, sunPos: [190, 640, -270], hs: 0xcfe3f7, hg: 0xa8946f, hi: 0.7, amb: 0.2, sa: 0.45 },
     dusk:  { top: 0x3d5c8c, hor: 0xffa060, fog: 0xe6a074, sun: 0xffae63, sunI: 0.88, sunPos: [-470, 140, -520], hs: 0xb08ba0, hg: 0x8a6b52, hi: 0.5, amb: 0.24, sa: 1.0 },
-    night: { top: 0x0a1330, hor: 0x1e2d4a, fog: 0x17223c, sun: 0x9fb6e0, sunI: 0.20, sunPos: [-320, 430, -420], hs: 0x2a3a5c, hg: 0x1b2333, hi: 0.34, amb: 0.17, sa: 0.08 }
+    night: { top: 0x14224a, hor: 0x2b3d60, fog: 0x223252, sun: 0xb9cdf0, sunI: 0.42, sunPos: [-320, 430, -420], hs: 0x4a5f88, hg: 0x2a3247, hi: 0.62, amb: 0.34, sa: 0.06 }
   };
   function setTimeOfDay(k) {
     var t = TOD[k] || TOD.noon;
@@ -4735,7 +4735,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
     if (!A.length) return;
     var geo = new THREE.PlaneGeometry(1, 1);
     var slots = [];
-    var BANDS = [{ n: 210, lo: 23, hi: 33, h0: 12, h1: 19 }, { n: 150, lo: 40, hi: 68, h0: 12, h1: 18 }];
+    var BANDS = [{ n: 240, lo: 19.5, hi: 26, h0: 12, h1: 19 }, { n: 170, lo: 32, hi: 58, h0: 12, h1: 18 }];
     BANDS.forEach(function (bd, bi) {
       var cursor = Math.random() * 0.4;
       var guard = 0;
@@ -4890,7 +4890,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
   // ---------- ترابي/رصيف تحت صف العمارات ----------
   (function dirtStrips() {
     var mat = new THREE.MeshLambertMaterial({ color: 0x6d6353 });
-    [[R + 19, R + 46], [R - 46, R - 19]].forEach(function (rg) {
+    [[R + 17.5, R + 30], [R - 30, R - 17.5]].forEach(function (rg) {
       var g = new THREE.RingGeometry(rg[0], rg[1], 160, 1);
       g.rotateX(-Math.PI / 2);
       var mesh = new THREE.Mesh(g, mat);
