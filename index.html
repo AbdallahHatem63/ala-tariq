@@ -4648,7 +4648,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
   road.receiveShadow = true;
   world.add(road);
 
-  var walkMat = new THREE.MeshLambertMaterial({ color: 0xd6cfc0, map: concreteTexture(), side: THREE.DoubleSide });
+  var walkMat = new THREE.MeshLambertMaterial({ color: 0x8b8271, map: concreteTexture(), side: THREE.DoubleSide });
   var walk = new THREE.Mesh(ringGeometry(R + ROAD_W / 2, R + ROAD_W / 2 + 7, SEGS, 120, 0.14), walkMat);
   walk.name = 'walk';
   walk.receiveShadow = true;
@@ -4771,7 +4771,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
       s2.wdt = wdt; s2.frad = rad;
       q.setFromAxisAngle(axX, -Math.PI / 2);
       p.set(Math.cos(s2.a) * rad, 0.03, Math.sin(s2.a) * rad);
-      sc.set(wdt * 1.25, wdt * 0.62, 1);
+      sc.set(wdt * 1.05, wdt * 0.46, 1);
       m.compose(p, q, sc);
       shInst.setMatrixAt(k, m);
     });
@@ -4786,7 +4786,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
       var inst = new THREE.InstancedMesh(geo, mat, mine.length);
       var col = new THREE.Color();
       mine.forEach(function (s2, k) {
-        p.set(Math.cos(s2.a) * s2.frad, s2.h / 2 - 0.06, Math.sin(s2.a) * s2.frad);
+        p.set(Math.cos(s2.a) * s2.frad, s2.h / 2 - 0.55, Math.sin(s2.a) * s2.frad);
         var th = s2.outer ? Math.atan2(-Math.cos(s2.a), -Math.sin(s2.a)) : Math.atan2(Math.cos(s2.a), Math.sin(s2.a));
         q.setFromAxisAngle(ax, th);
         sc.set(s2.wdt, s2.h, 1);
@@ -4889,7 +4889,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
 
   // ---------- ترابي/رصيف تحت صف العمارات ----------
   (function dirtStrips() {
-    var mat = new THREE.MeshLambertMaterial({ color: 0x8f8570 });
+    var mat = new THREE.MeshLambertMaterial({ color: 0x6d6353 });
     [[R + 19, R + 46], [R - 46, R - 19]].forEach(function (rg) {
       var g = new THREE.RingGeometry(rg[0], rg[1], 160, 1);
       g.rotateX(-Math.PI / 2);
@@ -5014,7 +5014,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
     var geo = new THREE.PlaneGeometry(1, 1);
     var ax = new THREE.Vector3(0, 1, 0);
     var m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3(), col = new THREE.Color();
-    var rings = [{ n: 130, lo: 52, hi: 84, h0: 13, h1: 24 }, { n: 200, lo: 105, hi: 235, h0: 26, h1: 62 }];
+    var rings = [{ n: 95, lo: 55, hi: 90, h0: 14, h1: 24 }, { n: 110, lo: 130, hi: 260, h0: 22, h1: 34 }];
     A.forEach(function (b, ti) {
       var tex = new THREE.TextureLoader().load(b.src);
       tex.anisotropy = 2;
@@ -5030,8 +5030,8 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
       });
       var inst = new THREE.InstancedMesh(geo, mat, mine.length);
       mine.forEach(function (s2, k) {
-        var wdt = s2.h * b.aspect;
-        p.set(Math.cos(s2.a) * s2.rad, s2.h / 2 - 0.05, Math.sin(s2.a) * s2.rad);
+        var wdt = s2.h * b.aspect * (s2.rad > R + 100 || s2.rad < R - 100 ? 1.55 : 1.12);
+        p.set(Math.cos(s2.a) * s2.rad, s2.h / 2 - 0.35, Math.sin(s2.a) * s2.rad);
         var th = s2.rad > R ? Math.atan2(-Math.cos(s2.a), -Math.sin(s2.a)) : Math.atan2(Math.cos(s2.a), Math.sin(s2.a));
         q.setFromAxisAngle(ax, th);
         sc.set(wdt, s2.h, 1);
