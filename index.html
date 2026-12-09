@@ -5304,27 +5304,48 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
   (function signs() {
     var words = ['بنزين', 'كشري', 'إسماعيلية', 'صيدلية', 'مخبز', 'غيار زيت'];
     var cols = ['#1f6f3f', '#b23a2c', '#1c5fa8', '#f2b705', '#5a3f8f', '#2a8f8f'];
+    var dists = ['٥٠٠ م', '١ كم', '٢ كم', '٨٠٠ م', '٣٠٠ م', '١.٥ كم'];
+    var poleMat = new THREE.MeshLambertMaterial({ color: 0x9aa0a6 });
+    var frameMat = new THREE.MeshLambertMaterial({ color: 0x4c5157 });
+    var collarMat = new THREE.MeshLambertMaterial({ color: 0x7c8187 });
     for (var i = 0; i < 24; i++) {
       var a = (i / 24) * TAU + 0.05;
-      var rad = R + ROAD_W / 2 + 2.6;
-      var cv = makeCanvas(256, 128), x = cv.getContext('2d');
+      var rad = R + ROAD_W / 2 + 2.9;
+      var cv = makeCanvas(384, 192), x = cv.getContext('2d');
       var col = cols[i % cols.length];
-      x.fillStyle = col; x.fillRect(0, 0, 256, 128);
-      x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 6; x.strokeRect(7, 7, 242, 114);
-      x.fillStyle = '#fff'; x.font = 'bold 62px "Segoe UI",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText(words[i % words.length], 128, 66);
+      var g2 = x.createLinearGradient(0, 0, 0, 192);
+      g2.addColorStop(0, col); g2.addColorStop(1, 'rgba(0,0,0,0.35)');
+      x.fillStyle = col; x.fillRect(0, 0, 384, 192);
+      x.fillStyle = g2; x.globalAlpha = 0.55; x.fillRect(0, 0, 384, 192); x.globalAlpha = 1;
+      x.strokeStyle = '#e9e6df'; x.lineWidth = 7; x.strokeRect(10, 10, 364, 172);
+      x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; x.strokeRect(4, 4, 376, 184);
+      x.fillStyle = '#fff'; x.font = 'bold 74px "Segoe UI",Tahoma,sans-serif';
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText(words[i % words.length], 192, 84);
+      // شريط مسافة تحت
+      x.fillStyle = 'rgba(255,255,255,.92)'; x.fillRect(24, 132, 336, 40);
+      x.fillStyle = '#20242a'; x.font = 'bold 30px "Segoe UI",Tahoma,sans-serif';
+      x.fillText('على بعد ' + dists[i % dists.length], 192, 152);
       var tex2 = new THREE.CanvasTexture(cv); tex2.anisotropy = 4;
       var board = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 3.75),
         new THREE.MeshLambertMaterial({ map: tex2, side: THREE.DoubleSide }));
-      var gy = 5.4;
-      board.position.set(Math.cos(a) * rad, gy, Math.sin(a) * rad);
+      var gy = 5.4, ca = Math.cos(a), sa2 = Math.sin(a), ta = a + Math.PI / 2;
+      board.position.set(ca * rad, gy, sa2 * rad);
       board.lookAt(0, gy, 0);
       world.add(board);
-      var poleMat = new THREE.MeshLambertMaterial({ color: 0x8d8d8d });
+      var frame = new THREE.Mesh(new THREE.BoxGeometry(7.85, 4.1, 0.16), frameMat);
+      frame.position.set(ca * (rad + 0.1), gy, sa2 * (rad + 0.1));
+      frame.lookAt(0, gy, 0);
+      world.add(frame);
       for (var k = -1; k <= 1; k += 2) {
-        var pl = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, gy, 6), poleMat);
-        pl.position.set(Math.cos(a) * rad + Math.cos(a + Math.PI / 2) * 2.6 * k, gy / 2, Math.sin(a) * rad + Math.sin(a + Math.PI / 2) * 2.6 * k);
+        var px2 = ca * rad + Math.cos(ta) * 2.7 * k, pz2 = sa2 * rad + Math.sin(ta) * 2.7 * k;
+        var pl = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.24, gy, 8), poleMat);
+        pl.position.set(px2, gy / 2, pz2);
         world.add(pl);
+        var col2 = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.9, 0.62), collarMat);
+        col2.position.set(px2, 0.45, pz2);
+        col2.lookAt(0, 0.45, 0);
+        world.add(col2);
       }
     }
   })();
@@ -5888,6 +5909,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
   function nextMission() {
     mission.idx++;
     mission.name = STOPS[mission.idx % STOPS.length];
+    mission.lastDist = mission.next;
     mission.next = player.dist + rand(900, 1800);
   }
 
@@ -6099,7 +6121,7 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
     player.hpMax = 100 + PROG.upArmor * 12;
     player.hp = player.hpMax; player.coins = 0; player.cash = 0; player.dist = 0;
     player.nitro = 1; player.dead = false; player.lean = 0; player.top = 0; player.score = 0;
-    mission.idx = 0; mission.name = STOPS[0]; mission.next = 700;
+    mission.idx = 0; mission.name = STOPS[0]; mission.lastDist = 0; mission.next = 700; taxiFares = 0;
     clock = 0; tAcc = 0;
     if (window.__marksClear) window.__marksClear();
     timeLeft = M().time; fares = 0; runWin = false;
@@ -6271,18 +6293,21 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
 
     // مشوار
     if (player.dist >= mission.next) {
-      var reward = Math.round(250 * M().money);
+      var kmJob = Math.max(0.3, (mission.next - (mission.lastDist || 0)) / 1000);
+      var jr = jobReward(kmJob);
+      var reward = jr.reward;
       player.cash += reward; player.score += 100;
-      var msg = 'وصلت: ' + mission.name + '  +' + reward + 'ج';
-      if (M().time > 0) { timeLeft += 12; msg = mission.name + '  +12 ثانية'; }
+      var msg = jr.msg + '  +' + reward + 'ج';
+      if (M().time > 0) { timeLeft += 12; msg = jr.msg + '  +12 ثانية'; }
+      if (jobOf().k === 'taxi') taxiFares++;
       if (M().key === 'shift') {
         fares++;
-        msg = 'مشوار ' + fares + '/' + FARES + '  +' + reward + 'ج';
+        msg = jr.msg + '  (' + fares + '/' + FARES + ')  +' + reward + 'ج';
       }
       toast(msg);
       Sfx.reach();
       nextMission();
-      if (M().key === 'shift') mission.next = player.dist + rand(520, 860);
+      if (M().key === 'shift') mission.next = player.dist + rand(jobGap()[0], jobGap()[1]);
       if (M().key === 'shift' && fares >= FARES) { endGame(true); return; }
     }
 
@@ -6347,7 +6372,8 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
     if (el.timerRow) el.timerRow.classList.toggle('danger', M().time > 0 && timeLeft <= 10);
     if (el.score) el.score.textContent = (Math.round(player.dist / 10) + player.cash).toLocaleString('en-US');
     if (el.goalRow) {
-      var gr = M().key === 'shift' ? ('مشاوير: ' + fares + ' من ' + FARES) : (M().time > 0 ? ('كل نزلة: +12 ثانية') : '');
+      var J2 = jobOf();
+      var gr = M().key === 'shift' ? (J2.label + ': ' + fares + ' من ' + FARES) : (J2.k === 'none' ? 'لوكس: مفيش زباين' : (M().time > 0 ? ('كل نزلة: +12 ثانية') : (J2.label + ': ' + fares)));
       el.goalRow.classList.toggle('on', !!gr);
       if (el.goalRow.textContent !== gr) el.goalRow.textContent = gr;
     }
@@ -6525,6 +6551,52 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
   if (!owned || !owned.length) owned = ['silver'];
   function saveOwned() { try { localStorage.setItem('atariq.paints', JSON.stringify(owned)); } catch (e) {} }
   function money() { return Math.round(PROG.cash); }
+
+  // ============================================================
+  //  الزباين حسب نوع العربية
+  // ============================================================
+  var JOBS = {
+    microbus:    { k: 'fare', label: 'أجرة', pax: [7, 14], mul: 1.7, gap: [700, 1200] },
+    van_suz:     { k: 'fare', label: 'أجرة', pax: [4, 7], mul: 1.25, gap: [650, 1100] },
+    van_blue:    { k: 'fare', label: 'أجرة', pax: [4, 8], mul: 1.3, gap: [650, 1100] },
+    tuktuk:      { k: 'fare', label: 'أجرة', pax: [1, 3], mul: 0.8, gap: [380, 760] },
+    bajaj:       { k: 'fare', label: 'أجرة', pax: [1, 3], mul: 0.85, gap: [380, 760] },
+    truck:       { k: 'cargo', label: 'بضاعة', mul: 2.6, gap: [900, 1500] },
+    pickup:      { k: 'cargo', label: 'بضاعة', mul: 1.9, gap: [800, 1400] },
+    moto:        { k: 'delivery', label: 'توصيل', mul: 0.7, gap: [300, 620] },
+    moto2:       { k: 'delivery', label: 'توصيل', mul: 0.7, gap: [300, 620] },
+    moto_sport:  { k: 'delivery', label: 'توصيل', mul: 0.75, gap: [300, 620] },
+    scooter:     { k: 'delivery', label: 'توصيل', mul: 0.6, gap: [280, 560] },
+    fiat128:     { k: 'taxi', label: 'تاكسي', mul: 1.0, gap: [450, 900] },
+    verna:       { k: 'taxi', label: 'تاكسي', mul: 1.05, gap: [450, 900] },
+    verna_black: { k: 'taxi', label: 'تاكسي', mul: 1.05, gap: [450, 900] },
+    beetle:      { k: 'taxi', label: 'تاكسي', mul: 1.0, gap: [450, 900] },
+    porsche:     { k: 'none', label: 'لوكس', mul: 0, gap: [900, 1800] },
+    cyber:       { k: 'none', label: 'لوكس', mul: 0, gap: [900, 1800] },
+    u9:          { k: 'none', label: 'لوكس', mul: 0, gap: [900, 1800] }
+  };
+  var taxiFares = 0;
+  function jobOf() { return JOBS[PROG.car] || JOBS.fiat128; }
+  function jobGap() { var J = jobOf(); return J.gap || [520, 860]; }
+  function jobReward(km) {
+    var J = jobOf(), base = 250 * M().money;
+    if (J.k === 'none') return { reward: Math.round(70 * M().money), msg: mission.name + '  مفيش زباين… الطريق لك' };
+    if (J.k === 'fare') {
+      var pax = randInt(J.pax[0], J.pax[1]);
+      return { reward: Math.round(60 * M().money * J.mul * pax), msg: pax + ' راكب: ' + mission.name };
+    }
+    if (J.k === 'cargo') {
+      var tons = randInt(2, 6);
+      return { reward: Math.round(110 * M().money * J.mul * (tons / 3)), msg: 'شحنة ' + tons + ' طن: ' + mission.name };
+    }
+    if (J.k === 'delivery') {
+      var ord = randInt(1, 2);
+      return { reward: Math.round(180 * M().money * J.mul * ord), msg: (ord > 1 ? 'طلبتين' : 'طلب') + ': ' + mission.name };
+    }
+    if (taxiFares < 3) return { reward: Math.round(base * J.mul), msg: 'راكب تاكسي: ' + mission.name };
+    var meter = Math.round((base * 0.55) + km * 90 * M().money);
+    return { reward: meter, msg: 'عداد: ' + mission.name + '  (' + km.toFixed(1) + ' كم)' };
+  }
 
   // ============================================================
   //  المعرض: عربيات وأسعار واستيكرات
@@ -6953,6 +7025,9 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
       t.lat = player.lat + (dlat || 0); t.lane = t.lat;
       return t.kindName;
     },
+    job: function (k) { if (k) { PROG.car = k; applyCar(k); } var J = jobOf(); return { car: PROG.car, k: J.k, label: J.label, taxiFares: taxiFares }; },
+    arrive: function () { mission.next = player.dist - 0.5; return true; },
+    toastText: function () { return el.toast ? el.toast.textContent : ''; },
     bldStats: function () {
       var S = bldSlots || [], o = 0, i2 = 0, fo = [1e9, -1e9], fi = [1e9, -1e9], ymin = 1e9;
       for (var k = 0; k < S.length; k++) {
