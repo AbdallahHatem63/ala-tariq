@@ -149,6 +149,11 @@ kbd{background:#fff;border:1px solid #d8d3c6;border-bottom-width:2px;border-radi
   box-shadow:0 6px 16px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer}
 .m-ico svg{width:30px;height:30px;fill:none;stroke:#2b3340;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .m-ico[data-lock]{opacity:.85}
+.m-big{display:flex;align-items:center;gap:12px;height:64px;padding:0 30px 0 22px;border-radius:32px;border:3px solid #ffd23f;
+  background:linear-gradient(180deg,#f8f5ee,#d9d3c6);box-shadow:0 8px 20px rgba(0,0,0,.38),inset 0 -3px 0 rgba(0,0,0,.08);
+  font-weight:900;font-size:21px;color:#20242c;letter-spacing:.2px;cursor:pointer}
+.m-big svg{width:32px;height:32px;fill:none;stroke:#20242c;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.m-big:active{transform:translateY(1px)}
 .m-profile{display:flex;align-items:center;gap:10px;background:rgba(12,16,24,.55);border:2px solid rgba(255,255,255,.25);
   border-radius:999px;padding:6px 14px 6px 8px;color:#fff;backdrop-filter:blur(6px)}
 .m-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#e9e4d6,#bdb6a4);display:grid;place-items:center;border:2px solid #ffd23f}
@@ -200,6 +205,11 @@ kbd{background:#fff;border:1px solid #d8d3c6;border-bottom-width:2px;border-radi
 .m-item button{padding:8px 12px;border-radius:10px;font-size:13px;background:#2b3340;color:#ffd23f;white-space:nowrap}
 .m-item button.own{background:#2fbf5e;color:#fff}
 .m-item button[disabled]{opacity:.5}
+.paxcard{display:flex;align-items:center;gap:8px;margin-top:8px;background:linear-gradient(180deg,#ffffff,#f0ece1);border:2px solid #e2dccd;
+  border-radius:14px;padding:7px 12px;font-weight:900;font-size:14px;color:#20242c;box-shadow:0 4px 10px rgba(0,0,0,.22)}
+.paxcard .pi{width:22px;height:22px;display:flex}
+.paxcard .pi svg{width:22px;height:22px;fill:none;stroke:#20242c;stroke-width:2;stroke-linecap:round}
+.paxcard b{margin-inline-start:auto;background:#2b3340;color:#ffd23f;border-radius:9px;padding:2px 9px;font-size:14px}
 .m-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .crd-url{direction:ltr;text-align:left;unicode-bidi:embed;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.45;color:#4b5563;margin-top:5px;overflow-wrap:anywhere;word-break:break-word;letter-spacing:-.15px}
 .m-sheet-in h3{margin:0 0 6px;font-size:21px;color:#111}
@@ -240,6 +250,7 @@ body.touch .hud-bl{bottom:100px}
     <div class="cashcard"><span>فلوس</span><b><span id="cash">0</span> ج</b></div>
     <div class="scorecard"><span>نقاط</span><b id="score">0</b></div>
     <div class="goalrow" id="goalRow">—</div>
+    <div class="paxcard"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.8 21c0-4 3.2-6.2 7.2-6.2s7.2 2.2 7.2 6.2"/></svg></span><span>ركاب</span><b id="pax">0/4</b></div>
   </div>
 
   <div class="hud-bl">
@@ -261,27 +272,10 @@ body.touch .hud-bl{bottom:100px}
   <div class="m-tag">لعبة سواقة مصرية</div>
 
   <div class="m-top">
-    <div class="m-icons">
-      <button class="m-ico" id="btnGarage" title="الجراج">
-        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 1 0 5 5l-1.6-1.6-1.8 1.8-2.4-2.4 1.8-1.8z"/><path d="M13 8 4 17v3h3l9-9"/></svg>
-      </button>
-      <button class="m-ico" id="btnStore" title="المتجر">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16l-1.2 12.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-      </button>
-      <button class="m-ico" id="btnPaint" title="الدهان">
-        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2-1.2 1.3-2-1-1.2.2-2.6 1.7-2.6H17a4 4 0 0 0 4-4A9 9 0 0 0 12 3z"/><circle cx="8" cy="9" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="16" cy="9.5" r="1.2"/></svg>
-      </button>
-      <button class="m-ico" id="btnSettings" title="إعدادات">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>
-      </button>
-    </div>
-
-    <button class="m-profile" id="btnProfile" style="cursor:pointer">
-      <div class="m-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 21c0-4 3.4-6.4 7.5-6.4S19.5 17 19.5 21"/></svg></div>
-      <div class="m-lvl">
-        <div class="m-name">أنت <b>1</b></div>
-        <div class="m-lvlbar"><i id="mXpFill"></i></div>
-      </div>
+    <button class="m-big" id="btnGarage" title="المعرض">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>المعرض</span>
+    </button>
       <div class="m-lvltxt">ليفل <b id="mLevel">1</b></div>
       <div class="m-coins"><span class="mc"></span><b id="mCoins">0</b></div>
     </button>
@@ -340,6 +334,7 @@ body.touch .hud-bl{bottom:100px}
       <button id="btnResume" class="primary">كمّل</button>
       <button id="btnRestart">من الأول</button>
       <button id="btnMenu">القائمة</button>
+      <button id="btnSettings">إعدادات</button>
     </div>
     <div class="btns" style="margin-top:10px"><button id="btnFinish">خلص المشوار (يحسب فلوسك)</button></div>
   </div>
@@ -4491,12 +4486,13 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
   (function () {
     var mat = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: { top: { value: SKY_TOP }, hor: { value: SKY_HOR }, sa: { value: 0.55 } },
+      uniforms: { top: { value: SKY_TOP }, hor: { value: SKY_HOR }, sa: { value: 0.55 },
+                  sd: { value: new THREE.Vector3(0.55, 0.34, -0.75).normalize() } },
       vertexShader: 'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-      fragmentShader: 'varying vec3 vP; uniform vec3 top; uniform vec3 hor; uniform float sa;' +
+      fragmentShader: 'varying vec3 vP; uniform vec3 top; uniform vec3 hor; uniform float sa; uniform vec3 sd;' +
         'void main(){ float h=clamp(normalize(vP).y*1.9,0.0,1.0);' +
         ' vec3 c=mix(hor,top,pow(h,1.30));' +
-        ' float sun=pow(max(0.0,dot(normalize(vP),normalize(vec3(0.55,0.34,-0.75)))),22.0);' +
+        ' float sun=pow(max(0.0,dot(normalize(vP),sd)),22.0);' +
         ' c+=vec3(1.0,0.86,0.6)*sun*sa;' +
         ' gl_FragColor=vec4(c,1.0); }'
     });
@@ -4533,19 +4529,22 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     dawn:  { top: 0x4d8fca, hor: 0xf2ddbe, fog: 0xf2ddbe, sun: 0xffd6a2, sunI: 0.72, sunPos: [520, 130, -430], hs: 0xbcd4ee, hg: 0x9c8b6d, hi: 0.55, amb: 0.26, sa: 0.7 },
     noon:  { top: 0x2f7fd0, hor: 0xe9d8b6, fog: 0xe9d8b6, sun: 0xfff4dc, sunI: 1.18, sunPos: [190, 640, -270], hs: 0xcfe3f7, hg: 0xa8946f, hi: 0.7, amb: 0.2, sa: 0.45 },
     dusk:  { top: 0x2a6fb5, hor: 0xe6a074, fog: 0xe6a074, sun: 0xffae63, sunI: 0.88, sunPos: [-470, 140, -520], hs: 0xb08ba0, hg: 0x8a6b52, hi: 0.5, amb: 0.24, sa: 1.0 },
-    night: { top: 0x14224a, hor: 0x223252, fog: 0x223252, sun: 0xb9cdf0, sunI: 0.42, sunPos: [-320, 430, -420], hs: 0x4a5f88, hg: 0x2a3247, hi: 0.62, amb: 0.34, sa: 0.06 }
+    night: { top: 0x101d40, hor: 0x1b2a48, fog: 0x1b2a48, sun: 0xb9cdf0, sunI: 0.34, sunPos: [-320, 430, -420], hs: 0x3c5177, hg: 0x232b3d, hi: 0.40, amb: 0.20, sa: 0.10 }
   };
+  TOD.dawn.lamp = 0.25; TOD.noon.lamp = 0; TOD.dusk.lamp = 0.62; TOD.night.lamp = 1;
+  TOD.dawn.wat = 0x2a6b86; TOD.noon.wat = 0x225f78; TOD.dusk.wat = 0x16394c; TOD.night.wat = 0x0a2431;
   var nightGlow = [], lampHeadMat = null, lampLensMat = null, nileWaterMat = null;
-  function applyNight(k) {
-    var on = (k === 'night');
-    var dim = (k === 'dusk') ? 0.45 : 0;
+  var _lampA = new THREE.Color(0x554422), _lampB = new THREE.Color(0xffcf7a), _lampC = new THREE.Color();
+  function applyNightW(w) {
+    w = Math.max(0, Math.min(1, w));
     for (var i = 0; i < nightGlow.length; i++) {
       var o = nightGlow[i];
-      o.mesh.visible = on || dim > 0;
-      if (o.mat) o.mat.opacity = on ? o.op : dim * o.op;
+      o.mesh.visible = w > 0.03;
+      if (o.mat) o.mat.opacity = o.op * w;
     }
-    if (lampHeadMat) lampHeadMat.emissive.set(on ? 0xffcf7a : 0x554422);
+    if (lampHeadMat) { _lampC.copy(_lampA).lerp(_lampB, w); lampHeadMat.emissive.copy(_lampC); }
   }
+  function applyNight(k) { applyNightW(k === 'night' ? 1 : (k === 'dusk' ? 0.62 : (k === 'dawn' ? 0.25 : 0))); }
   window.__tod = function (k) { return setTimeOfDay(k); };
   function setTimeOfDay(k) {
     var t = TOD[k] || TOD.noon;
@@ -4559,13 +4558,71 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     if (window.__hazeBand) window.__hazeBand.material.color.copy(scene.fog.color);
     if (nileWaterMat) nileWaterMat.color.setHex(k === 'night' ? 0x0a2431 : (k === 'dusk' ? 0x16394c : 0x225f78));
     applyNight(k);
+    var pi = DAYSEQ.indexOf(k);
+    if (pi >= 0) dayPhase = pi / 4;
     return k;
   }
+  // ---------- دورة يوم كاملة: نهار/غروب/ليل/فجر والشمس والقمر بيتحركوا ----------
+  var DAYSEQ = ['dawn', 'noon', 'dusk', 'night'];
+  var DAYLEN = 300;            // ثانية لليوم الكامل
+  var dayPhase = (function () {
+    var d = new Date();
+    return (((d.getHours() + d.getMinutes() / 60) - 6) / 24 + 1) % 1;   // الفجر ٦، الظهر ١٢، المغرب ٦، نص الليل ١٢
+  })();
+  var _mixA = new THREE.Color(), _mixB = new THREE.Color();
+  function mixHex(a, b, t) { _mixA.setHex(a); _mixB.setHex(b); return _mixA.lerp(_mixB, t); }
+  var moon = (function () {
+    var S = 128, cv = makeCanvas(S, S), x = cv.getContext('2d');
+    var g = x.createRadialGradient(S / 2, S / 2, 4, S / 2, S / 2, S / 2);
+    g.addColorStop(0, 'rgba(255,252,238,1)'); g.addColorStop(0.42, 'rgba(248,244,224,.95)');
+    g.addColorStop(0.52, 'rgba(226,232,246,.35)'); g.addColorStop(1, 'rgba(200,215,240,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(S / 2, S / 2, S / 2, 0, TAU); x.fill();
+    var m = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false, fog: false, opacity: 0
+    }));
+    m.scale.set(72, 72, 1); m.frustumCulled = false; scene.add(m);
+    return m;
+  })();
+  function setTodPhase(p) {
+    p = ((p % 1) + 1) % 1;
+    var f = p * 4, i = Math.floor(f) % 4, t = f - Math.floor(f);
+    var A = TOD[DAYSEQ[i]], B = TOD[DAYSEQ[(i + 1) % 4]];
+    t = t * t * (3 - 2 * t);
+    if (skyMat) {
+      skyMat.uniforms.top.value.copy(mixHex(A.top, B.top, t));
+      skyMat.uniforms.hor.value.copy(mixHex(A.hor, B.hor, t));
+      skyMat.uniforms.sa.value = lerp(A.sa, B.sa, t);
+    }
+    scene.fog.color.copy(mixHex(A.fog, B.fog, t));
+    sun.color.copy(mixHex(A.sun, B.sun, t));
+    sun.intensity = lerp(A.sunI, B.sunI, t);
+    var sx = lerp(A.sunPos[0], B.sunPos[0], t), sy = lerp(A.sunPos[1], B.sunPos[1], t), sz = lerp(A.sunPos[2], B.sunPos[2], t);
+    sun.position.set(sx, sy, sz);
+    sunDir.set(sx, sy, sz).normalize();
+    if (skyMat) skyMat.uniforms.sd.value.copy(sunDir);
+    hemi.color.copy(mixHex(A.hs, B.hs, t));
+    hemi.groundColor.copy(mixHex(A.hg, B.hg, t));
+    hemi.intensity = lerp(A.hi, B.hi, t);
+    amb.intensity = lerp(A.amb, B.amb, t);
+    if (window.__hazeBand) window.__hazeBand.material.color.copy(scene.fog.color);
+    if (nileWaterMat) nileWaterMat.color.copy(mixHex(A.wat, B.wat, t));
+    var w = lerp(A.lamp, B.lamp, t);
+    applyNightW(w);
+    if (moon) {
+      var mp = sunDir.clone().multiplyScalar(-460);
+      moon.position.set(mp.x, mp.y, mp.z);
+      moon.material.opacity = Math.max(0, Math.min(1, (w - 0.45) / 0.4));
+      moon.visible = moon.material.opacity > 0.02;
+    }
+    return p;
+  }
+  window.__phase = function (v) { dayPhase = ((v % 1) + 1) % 1; return setTodPhase(dayPhase); };
   var todNow = (function () {
     var h = new Date().getHours();
     return h < 6 || h >= 19 ? 'night' : h < 9 ? 'dawn' : h < 16 ? 'noon' : 'dusk';
   })();
   setTimeOfDay(todNow);
+  setTodPhase(dayPhase);
 
   // ---------- أدوات ----------
   function makeCanvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -4931,10 +4988,11 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
   // زاوية الجراج/المعرض: معروفة من الأول عشان نسيب فراغ في العمارات قدامه
   var GARAGE_ARC = 30;
   // زاوية المعرض بعيدة عن الرادار (٢.٤٥) والكارتة (٤.١٥)
-  var garageSpot = { a: 1.35 + Math.random() * 0.30, rad: R + 14.5 };
+  var garageSpot = { a: 1.45 + Math.random() * 0.14, rad: R + 14.5 };
   // مقطع كوبري النيل: الناحية التانية من المعرض
   var NILE_LEN = 640;
-  var NILE_A = (garageSpot.a + Math.PI + (Math.random() - 0.5) * 0.18 + TAU) % TAU;
+  // الكوبري على بعد ~٨٠ متر من نقطة البداية عشان يبان من أول ثانية
+  var NILE_A = 0.14;
   var NILE_DA = NILE_LEN / R;
   function inNile(a, margin) {
     var m = (margin || 0) / R;
@@ -5044,7 +5102,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     if (!A.length) return;
     var geo = new THREE.PlaneGeometry(1, 1);
     var slots = [];
-    var BANDS = [{ n: 760, lo: 14.3, hi: 15.9, h0: 13, h1: 20 }, { n: 520, lo: 19, hi: 34, h0: 12, h1: 18 }];
+    var BANDS = [{ n: 420, lo: 15.0, hi: 17.2, h0: 11, h1: 18 }, { n: 300, lo: 25, hi: 44, h0: 10, h1: 15 }];
     // كل ناحية ليها مؤشرها المستقل: مفيش فراغ قدام بعضه في الناحيتين، ومفيش فراغ طويل
     BANDS.forEach(function (bd, bi) {
       [true, false].forEach(function (outer, side) {
@@ -5055,7 +5113,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
           var ti = (guard * 3 + bi * 5 + side * 7) % A.length;
           var hgt = rand(bd.h0, bd.h1);
           var wdt = hgt * A[ti].aspect;
-          var gapM = rand(0.15, 0.7);
+          var gapM = rand(5.5, 19);
           var half = (wdt / 2 + gapM) / R;
           var remain = TAU - cursor;
           if (remain <= 2.2 / R) break;
@@ -5066,6 +5124,8 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
             hgt = Math.max(bd.h0 * 0.8, wdt / A[ti].aspect);
           }
           var aa = cursor + half;
+          // فراغات: ٢٨٪ من المواضع تتسيب فاضية عشان البلد تتنفس
+          if (Math.random() < 0.28) { cursor += half * 2 + rand(8, 26) / R; continue; }
           if (outer && nearGarage(aa)) { cursor += half * 2; continue; }
           if (inNile(aa, 34)) { cursor += half * 2; continue; }
           if (nearToll(aa, 66)) { cursor += half * 2; continue; }
@@ -5106,12 +5166,22 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     });
     shInst.frustumCulled = false;
     world.add(shInst);
+    // ألوان حيطة لكل نوع عمارة (للجوانب والسقف — العمق الحقيقي)
+    var WALLC = [0xcbb99a, 0xd6cab3, 0xbcb1a0, 0xbb8f6d, 0xd0c2a7, 0xac9e89];
     A.forEach(function (b, ti) {
       var tex = new THREE.TextureLoader().load(b.src);
       tex.anisotropy = 4;
       var mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.42, side: THREE.DoubleSide });
       var mine = slots.filter(function (s2) { return s2.ti === ti; });
       if (!mine.length) return;
+      // جسم العمارة: صندوق بعمق حقيقي ورا الواجهة + سقف وبارابيت
+      var bodyMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+      var body = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), bodyMat, mine.length);
+      var capMat = new THREE.MeshLambertMaterial({ color: 0xb2a894 });
+      var cap = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), capMat, mine.length);
+      var wc = new THREE.Color(WALLC[ti % WALLC.length]);
+      var capc = new THREE.Color(0x9d9484);
+      var bp = new THREE.Vector3(), bq = new THREE.Quaternion(), bs = new THREE.Vector3();
       var inst = new THREE.InstancedMesh(geo, mat, mine.length);
       var col = new THREE.Color();
       mine.forEach(function (s2, k) {
@@ -5124,10 +5194,27 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
         var v = 0.955 + Math.random() * 0.09;
         col.setRGB(Math.min(1, v * 1.01), v, v * 0.995);
         inst.setColorAt(k, col);
+        // العمق: الجسم ورا الواجهة على الناحية البعيدة عن الطريق
+        var outS = s2.outer ? 1 : -1;
+        var dep = Math.max(5, s2.wdt * 0.62);
+        var rx = Math.cos(s2.a) * outS, rz = Math.sin(s2.a) * outS;
+        var fr = s2.frad;
+        bp.set(Math.cos(s2.a) * fr + rx * (dep / 2), s2.h / 2 - 0.55, Math.sin(s2.a) * fr + rz * (dep / 2));
+        bq.setFromAxisAngle(ax, th); bs.set(s2.wdt * 0.99, s2.h, dep);
+        m.compose(bp, bq, bs); body.setMatrixAt(k, m);
+        var vv = 0.97 + Math.random() * 0.06;
+        body.setColorAt(k, new THREE.Color(wc.r * vv, wc.g * vv, wc.b * vv));
+        // بارابيت السقف
+        bp.set(Math.cos(s2.a) * fr + rx * (dep / 2), s2.h - 0.55 + 0.18, Math.sin(s2.a) * fr + rz * (dep / 2));
+        bs.set(s2.wdt * 1.03, 0.42, dep * 1.03);
+        m.compose(bp, bq, bs); cap.setMatrixAt(k, m);
+        cap.setColorAt(k, capc);
       });
       inst.frustumCulled = false;
       inst.castShadow = (quality === 'high');
       world.add(inst);
+      body.frustumCulled = false; body.castShadow = (quality === 'high'); body.receiveShadow = true; world.add(body);
+      cap.frustumCulled = false; cap.castShadow = (quality === 'high'); world.add(cap);
     });
   }
   buildBuildings();
@@ -5161,7 +5248,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     });
     window.__souq = souqSpots;
   }
-  buildSouq();
+  // السوق الـ2D اتشال (ملاحظة بيبو رقم ٢) — مساحة فاضية بدل الصورة
 
   // ---------- الجراج: المكان جاهز، الصورة بتوصل من بيبو ----------
   (function buildGarage() {
@@ -5409,7 +5496,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     var benchMat = new THREE.MeshLambertMaterial({ color: 0x8a6a4a });
     for (var k = 0; k < 8; k++) {
       var a = k / 8 * TAU + 0.21;
-      var sd = (k % 2) ? 1 : -1;
+      var sd = -1;                       // المواقف على الرصيف اللي السواق بيوصله
       var rad = R + sd * (ROAD_EDGE + 1.05);
       var cx = Math.cos(a) * rad, cz = Math.sin(a) * rad;
       var tx = -Math.sin(a), tz = Math.cos(a);
@@ -5417,7 +5504,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
       pole.position.set(cx, 1.35, cz); world.add(pole);
       var sign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.56),
         new THREE.MeshLambertMaterial({ map: signTex, side: THREE.DoubleSide }));
-      sign.position.set(cx, 2.55, cz); sign.lookAt(0, 2.55, 0); world.add(sign);
+      sign.position.set(cx, 2.55, cz); sign.lookAt(cx - tx * 12, 2.55, cz - tz * 12); world.add(sign);
       var bench = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.1, 0.45), benchMat);
       bench.position.set(cx + tx * 1.4, 0.55, cz + tz * 1.4);
       bench.rotation.y = -a; world.add(bench);
@@ -5439,8 +5526,55 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
   }
   buildStops();
 
+  // ---------- إشارات مرور (بدل السوق) ----------
+  var signals = [], sigRedMat = null, sigGrnMat = null, sigAmberMat = null;
+  (function buildSignals() {
+    var poleMat = new THREE.MeshLambertMaterial({ color: 0x9aa1a7 });
+    var boxMat = new THREE.MeshLambertMaterial({ color: 0x232a31 });
+    sigRedMat = new THREE.MeshBasicMaterial({ color: 0x4a1414 });
+    sigAmberMat = new THREE.MeshBasicMaterial({ color: 0x4a3a12 });
+    sigGrnMat = new THREE.MeshBasicMaterial({ color: 0x14401f });
+    var lensGeo = new THREE.CircleGeometry(0.15, 14);
+    var N = 16;
+    for (var k = 0; k < N; k++) {
+      var a = (k + 0.35) / N * TAU;
+      var sd = (k % 2) ? 1 : -1;
+      var rad = R + sd * (ROAD_EDGE + 1.5);
+      var cx = Math.cos(a) * rad, cz = Math.sin(a) * rad;
+      var nx = Math.cos(a) * sd, nz = Math.sin(a) * sd;         // ناحية الطريق
+      var tx = -Math.sin(a), tz = Math.cos(a);                  // اتجاه السير
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 5.3, 8), poleMat);
+      pole.position.set(cx, 2.65, cz); pole.castShadow = true; world.add(pole);
+      var arm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 3.6), poleMat);
+      arm.position.set(cx - nx * 1.8, 5.05, cz - nz * 1.8);
+      arm.rotation.y = Math.atan2(-nx, -nz); world.add(arm);
+      var hx = cx - nx * 3.5, hz = cz - nz * 3.5;
+      var house = new THREE.Mesh(new THREE.BoxGeometry(0.44, 1.28, 0.34), boxMat);
+      house.position.set(hx, 4.42, hz); house.castShadow = true;
+      house.rotation.y = Math.atan2(-tx, -tz); world.add(house);
+      // العدسات في وش الإشارة اللي بيقابل السواق
+      var faceX = -tx * 0.19, faceZ = -tz * 0.19;
+      var rotY = Math.atan2(-tx, -tz);
+      [['r', sigRedMat, 0.40], ['a', sigAmberMat, 0.0], ['g', sigGrnMat, -0.40]].forEach(function (L) {
+        var lens = new THREE.Mesh(lensGeo, L[1]);
+        lens.position.set(hx + faceX, 4.42 + L[2], hz + faceZ);
+        lens.rotation.y = rotY;
+        world.add(lens);
+      });
+      signals.push({ a: a });
+    }
+    window.__signals = signals;
+  })();
+  function updateSignals() {
+    var red = (state === 'play') && player.speed < 6.5;
+    if (sigRedMat) sigRedMat.color.setHex(red ? 0xff2a1c : 0x4a1414);
+    if (sigGrnMat) sigGrnMat.color.setHex(red ? 0x14401f : 0x35e06a);
+    if (sigAmberMat) sigAmberMat.color.setHex(red ? 0x4a3a12 : 0x4a3a12);
+    return red;
+  }
+
   // ---------- كلاكس ----------
-  var lastHorn = -99, hornCalls = 0, hornHeld = false, btnHeld = false, lastBeep = -99;
+  var lastHorn = -99, hornCalls = 0, hornHeld = false, btnHeld = false, lastBeep = -99, btnHeldT = 0;
   function hornReact() {
     // كل عربية تتفاعل لوحدها: تبطّأ شوية في حارتها — من غير أي زحزحة جانبية
     for (var i = 0; i < traffic.length; i++) {
@@ -5460,7 +5594,10 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     if (state !== 'play') return;
     var held = hornHeld || btnHeld;
     if (!held) return;
-    var now = clock || 0;
+    // بنقيس بالساعة الحقيقية مش ساعة اللعبة: على الموبايل البطيء ساعة اللعبة بتتحرك أبطأ
+    var now = (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()) / 1000;
+    // أمان: لو اللمسة ضاعت (بيحصل على الموبايل) الكلاكس ما يعلقش
+    if (btnHeld && btnHeldT && now - btnHeldT > 6) btnHeld = false;
     if (now - lastBeep < 0.34) return;
     lastBeep = now;
     window.__beeps = (window.__beeps || 0) + 1;
@@ -5489,12 +5626,36 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
         'background:rgba(18,22,28,.62);border:2px solid rgba(255,255,255,.38);color:#fff;' +
         'font:bold 15px Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;' +
         'z-index:60;user-select:none;-webkit-user-select:none;touch-action:manipulation';
-      b.addEventListener('pointerdown', function (e) { e.preventDefault(); btnHeld = true; });
+      // ضغط مستمر: بنمسك المؤشر على الزرار، وبنفك من على مستوى النافذة
+      b.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); btnHeld = true; btnHeldT = (performance.now ? performance.now() : Date.now()) / 1000;
+        try { b.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      b.addEventListener('touchstart', function (e) { e.preventDefault(); btnHeld = true; btnHeldT = (performance.now ? performance.now() : Date.now()) / 1000; }, { passive: false });
       b.addEventListener('pointerup', function (e) { e.preventDefault(); btnHeld = false; });
-      b.addEventListener('pointerleave', function () { btnHeld = false; });
-      b.addEventListener('pointercancel', function () { btnHeld = false; });
+      b.addEventListener('pointerout', function () { btnHeld = false; });
+      b.addEventListener('pointerleave', function (e) { if (!e || e.pointerType === 'mouse') btnHeld = false; });
+      b.addEventListener('touchend', function () { btnHeld = false; });
+      window.addEventListener('pointerup', function () { btnHeld = false; }, true);
+      window.addEventListener('pointercancel', function () { btnHeld = false; }, true);
+      window.addEventListener('touchend', function () { btnHeld = false; }, true);
+      window.addEventListener('touchcancel', function () { btnHeld = false; }, true);
       document.body.appendChild(b);
     } catch (e) {}
+  })();
+
+  // ---------- فتح الصوت على أول لمسة (شرط المتصفحات على الموبايل) ----------
+  (function audioUnlock() {
+    var done = false;
+    function go() {
+      if (done) return; done = true;
+      try { Sfx.unlock(); } catch (e) {}
+      window.__audioUnlocked = true;
+    }
+    ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'click'].forEach(function (ev) {
+      try { window.addEventListener(ev, go, true); } catch (e) {}
+    });
+    window.__unlockAudio = go;
   })();
 
   // ---------- عربيات التحدي ----------
@@ -6400,7 +6561,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
   var player = {
     a: 0, lat: 5, latV: 0, speed: 0, hp: 100, coins: 0, cash: 0,
     dist: 0, nitro: 1, lean: 0, bob: 0, dead: false, mesh: null, top: 0, score: 0, hpMax: 100,
-    drifting: false, slip: 0, yaw: 0, markT: 0, sqT: 0, tickT: 0
+    drifting: false, slip: 0, yaw: 0, markT: 0, sqT: 0, tickT: 0, pax: 0, fullNag: 0
   };
 
   function playerPose() {
@@ -6669,7 +6830,22 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     var ctx = null, on = localStorage.getItem('atariq.sound') !== '0';
     function ac() {
       if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); }
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
       return ctx;
+    }
+    // فتح الصوت على الموبايل: لازم resume جوه أول لمسة
+    function unlock() {
+      var c = ac(); if (!c) return 'none';
+      try { c.resume(); } catch (e) {}
+      loadSamples();
+      if (state === 'play' || state === 'menu') { try { engineStart(); } catch (e) {} }
+      return c.state;
+    }
+    function liveNodes() {
+      var n = 0;
+      if (eng && eng.layers) for (var i = 0; i < eng.layers.length; i++) if (eng.layers[i].src) n++;
+      if (eng && eng.synth && eng.synthRefs && eng.synthRefs.body) n++;
+      return n;
     }
     function blip(f, d, type, vol) {
       if (!on) return; var c = ac(); if (!c) return;
@@ -6681,7 +6857,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     }
     var eng = null;
     // ===== صوت الموتور: تسجيل حقيقي CC0 + crossfade بين ٣ ليرات حسب السرعة =====
-    var sndBufs = {}, samplesAsked = false, eng = null, pulseTimer = null;
+    var sndBufs = {}, samplesAsked = false, eng = null, pulseTimer = null, sndFail = 0;
     function b64ToBuf(b64) {
       var bin = atob(b64), n = bin.length, u = new Uint8Array(n);
       for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
@@ -6692,7 +6868,10 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
       var S = window.__SND; if (!S) return;
       var c = ac(); if (!c) return;
       Object.keys(S).forEach(function (k) {
-        try { c.decodeAudioData(b64ToBuf(S[k]), function (buf) { sndBufs[k] = buf; if (eng) attachLayers(); }, function () {}); } catch (e) {}
+        try {
+          c.decodeAudioData(b64ToBuf(S[k]), function (buf) { sndBufs[k] = buf; if (eng) attachLayers(); },
+            function () { sndFail++; if (sndFail >= 3 && eng && !eng.synth && (!eng.layers || !eng.layers.length)) { eng.synth = true; engineSynthFallback(eng.c, eng.master); } });
+        } catch (e) { sndFail++; }
       });
     }
     function engineStart() {
@@ -6712,6 +6891,9 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
         });
         eng = { c: c, master: master, layers: layers, spd: 0, synth: layers.length === 0 };
         if (eng.synth) engineSynthFallback(c, master);
+        setTimeout(function () {
+          if (eng && !eng.synth && (!eng.layers || !eng.layers.length)) { eng.synth = true; engineSynthFallback(eng.c, eng.master); }
+        }, 1200);
       } catch (e) { eng = null; }
     }
     function attachLayers() {
@@ -6764,6 +6946,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     }
     function engineUpdate(spd) {
       if (!eng) return;
+      if (eng.c && eng.c.state === 'suspended') { try { eng.c.resume(); } catch (e) {} }
       var k = Math.max(0, spd), t = eng.c.currentTime;
       eng.spd = k;
       var live = on ? 1 : 0;
@@ -6840,7 +7023,10 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     }
     return {
       engineStart: engineStart, engineUpdate: engineUpdate, engineStop: engineStop, skid: skid,
+      unlock: unlock, state: function () { var c = ac(); return c ? c.state : 'none'; },
+      nodes: liveNodes, engineRunning: function () { return !!(eng && ((eng.layers && eng.layers.length) || eng.synth)); },
       dbg: function () { return { bufs: Object.keys(sndBufs), layers: eng && eng.layers ? eng.layers.length : -1, synth: !!(eng && eng.synth), horn: !!sndBufs.horn }; },
+      bufsNow: function () { return Object.keys(sndBufs); },
       coin: function () { blip(880, 0.08, 'square', 0.05); setTimeout(function () { blip(1320, 0.09, 'square', 0.045); }, 55); },
       crash: function () { blip(90, 0.25, 'sawtooth', 0.12); },
       reach: function () { blip(660, 0.1, 'triangle', 0.07); setTimeout(function () { blip(990, 0.16, 'triangle', 0.07); }, 90); },
@@ -6939,7 +7125,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     overSub: document.getElementById('overSub'), bestLine: document.getElementById('bestLine'),
     overBest: document.getElementById('overBest'), oTop: document.getElementById('oTop'),
     minimap: document.getElementById('minimap'),
-    score: document.getElementById('score'), goalRow: document.getElementById('goalRow'),
+    score: document.getElementById('score'), goalRow: document.getElementById('goalRow'), pax: document.getElementById('pax'),
     hudMode: document.getElementById('hudMode'), hudLevel: document.getElementById('hudLevel'),
     timerRow: document.querySelector('.timerrow'), timerLbl: document.getElementById('timerLbl')
   };
@@ -7048,7 +7234,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
   }
 
   function resetGame() {
-    player.a = 0; player.lat = -5; player.latV = 0; player.speed = 0;
+    player.a = 0; player.lat = -5; player.latV = 0; player.speed = 0; player.pax = 0;
     player.hpMax = 100 + PROG.upArmor * 12;
     player.hp = player.hpMax; player.coins = 0; player.cash = 0; player.dist = 0;
     player.nitro = 1; player.dead = false; player.lean = 0; player.top = 0; player.score = 0;
@@ -7105,6 +7291,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     state = 'play';
     el.menu.classList.add('hidden'); el.over.classList.add('hidden'); el.pause.classList.add('hidden');
     el.hud.classList.remove('hidden');
+    try { Sfx.unlock(); } catch (e) {}
     Sfx.engineStart(); Sfx.engineUpdate(0);
     syncHud();
     try { if (localStorage.getItem('atariq.tut') !== '1') { tutStep = 0; toastLater(TUT[0], 2.8); } } catch (e) {}
@@ -7152,7 +7339,40 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
   // ============================================================
   //  فيزياء/تحديث
   // ============================================================
+  var dayAcc = 0;
+  // ---------- الزباين: تاخد راكب وانت ماشي، وكل عربية سعتها مختلفة ----------
+  var CAP = { microbus: 14, van_suz: 8, tuktuk: 3, truck: 2, moto: 1, scooter: 1,
+              verna_white: 4, fiat128: 4, porsche: 2, u9: 4, cyber: 5 };
+  function carCap() { return CAP[PROG.car] || 4; }
+  function tryBoard() {
+    if (state !== 'play' || frozen) return;
+    if (player.speed > 9) return;
+    var cap = carCap();
+    if (player.pax >= cap) {
+      if (!player.fullNag || clock - player.fullNag > 6) { player.fullNag = clock; toast('العربية مليانة (' + cap + ') — نزّلهم في الموقف'); }
+      return;
+    }
+    for (var i = 0; i < stopSpots.length; i++) {
+      var s2 = stopSpots[i];
+      var d = Math.abs(((player.a - s2.a + Math.PI * 3) % TAU) - Math.PI) * R;
+      if (d > 8) continue;
+      if (Math.abs(player.lat - (s2.rad - R)) > 8) continue;
+      if (clock - (s2.last || -9) < 2.4) continue;
+      s2.last = clock;
+      player.pax++;
+      var fare = 12 + Math.round(Math.random() * 16);
+      player.cash += fare;
+      toast('راكب طلع  +' + fare + ' ج   (' + player.pax + '/' + cap + ')');
+      if (Sfx.coin) Sfx.coin(); else Sfx.reach();
+      return;
+    }
+  }
+
   function placeAll(dt) {
+    // دورة اليوم
+    dayPhase = (dayPhase + dt / DAYLEN) % 1;
+    dayAcc += dt;
+    if (dayAcc > 0.1) { dayAcc = 0; setTodPhase(dayPhase); }
     if (typeof animateToll === 'function') animateToll(clock || 0);
     if (feluccas.length) {
       for (var fi = 0; fi < feluccas.length; fi++) {
@@ -7168,7 +7388,9 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
         if (clock >= toastQ[qi].t) { toast(toastQ[qi].m); toastQ.splice(qi, 1); }
       }
     }
+    updateSignals();
     if (state === 'play') {
+      tryBoard();
       if (player.speed > 62 && clock - lastNag > 9) { lastNag = clock; speak('ما تهدي علينا يا اسطى هتموتنا'); }
       if (!chalCar || !chalCar.mesh) { chalT += dt; if (chalT > chalNext) spawnChallenger(); }
       else {
@@ -7508,6 +7730,7 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     if (el.missName && el.missName.textContent !== mission.name) el.missName.textContent = mission.name;
     var remain = Math.max(0, mission.next - player.dist);
     if (el.missDist) el.missDist.textContent = (remain / 1000).toFixed(1) + ' كم';
+    if (el.pax) { var pt = player.pax + '/' + carCap(); if (el.pax.textContent !== pt) el.pax.textContent = pt; }
 
     if (toastT > 0) { toastT -= dt; if (toastT <= 0 && el.toast) el.toast.classList.remove('on'); }
     if (el.flash) {
@@ -8324,6 +8547,15 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
     sfx: function () { return Sfx.dbg ? Sfx.dbg() : null; },
     resume: function () { frozen = false; },
     speed: function (v) { player.speed = v; },
+    tp: function (a) { player.a = a; player.dist = a * R; },
+    stops: function () { return stopSpots.map(function (s2) { return [s2.a, s2.rad]; }); },
+    sfxState: function () { return Sfx.state(); },
+    hornHeld: function () { return !!btnHeld; },
+    hornDbg: function () { return { st: state, clock: +clock.toFixed(2), last: +lastBeep.toFixed(2), beeps: window.__beeps || 0, held: btnHeld }; },
+    sfxNodes: function () { return Sfx.nodes(); },
+    sfxEngine: function () { return Sfx.engineRunning(); },
+    sfxDbg: function () { return Sfx.dbg(); },
+    dbg: function () { return { st: state, fr: frozen, sp: +player.speed.toFixed(1), lat: +player.lat.toFixed(2), a: +player.a.toFixed(4), pax: player.pax, cap: carCap(), stops: stopSpots.length }; },
     hurt: function (n) { crash(n || 20); return player.hp; },
     lat: function (v) { player.lat = v; },
     spawn: function (kind, gapM, dlat, dirWanted) {
