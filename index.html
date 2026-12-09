@@ -4350,8 +4350,6 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
 
   var R = 560, ROAD_W = 25;
   var LANES = [3.6, 7.2, 10.8];
-  var LANES_IN = [-12, -5], LANES_OUT = [5, 12];
-  var LANES = LANES_IN.concat(LANES_OUT);
   var SEGS = 360, TAU = Math.PI * 2;
 
   var clamp = function (v, a, b) { return v < a ? a : (v > b ? b : v); };
@@ -6174,6 +6172,12 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
     for (var i = 0; i < traffic.length; i++) placeTraffic(traffic[i], dt);
   }
 
+  // كتلة كل نوع: بتحكم قوة الخبطة
+  var KIND_MASS = { moto: 0.3, moto2: 0.3, moto_sport: 0.3, scooter: 0.25, tuktuk: 0.55, bajaj: 0.55,
+    verna: 1, verna_white: 1, verna_black: 1, fiat128: 0.95, beetle: 0.95, porsche: 0.9, cyber: 1.5, u9: 1.4,
+    van_suz: 1.15, van_blue: 1.3, pickup: 1.4, microbus: 1.6, truck: 2.3 };
+  function massOf(n) { return KIND_MASS[n] || 1; }
+
   function crash(amount, pushLat) {
     if (player.hp <= 0) return;
     amount = amount * M().dmg;
@@ -6304,7 +6308,8 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
       if (df > 0 && df < 16 && Math.abs(ds) < 2.8 && df < nearGap) nearGap = df;
       if (Math.abs(df) < halfL && Math.abs(ds) < halfW) {
         var rel = Math.abs(player.speed - t.dir * t.spd);
-        crash(clamp(rel * 0.9, 12, 62), ds > 0 ? -8 : 8);
+        var mss = massOf(t.kindName);
+        crash(clamp(rel * 0.9, 10, 62) * mss, (ds > 0 ? -8 : 8) * Math.min(1.6, mss));
         if (t.mesh) { trafficGroup.remove(t.mesh); t.mesh = null; spawnTraffic(t, false); }
       }
     }
@@ -6944,9 +6949,8 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
       spawnTraffic(t, 0);
       window.__forceKind = null;
       t.fixed = true; t.spd = 0; t.baseSpd = 0;
-      var pp = playerPose();
-      t.a = (pp.a + gapM / R + TAU) % TAU;
-      t.lat = pp.lat + (dlat || 0); t.lane = t.lat;
+      t.a = (player.a + gapM / R + TAU) % TAU;
+      t.lat = player.lat + (dlat || 0); t.lane = t.lat;
       return t.kindName;
     },
     bldStats: function () {
@@ -6962,9 +6966,9 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
       return { total: S.length, outer: o, inner: i2, outerRad: [Math.round(fo[0]), Math.round(fo[1])], innerRad: [Math.round(fi[0]), Math.round(fi[1])], R: R, instMeshes: tot, notCulled: vis };
     },
     dbg: function () {
-      var pp = playerPose();
-      var px = Math.cos(pp.a) * (R + player.lat), pz = Math.sin(pp.a) * (R + player.lat);
-      var fwd = { x: -Math.sin(pp.a), z: Math.cos(pp.a) }, side = { x: Math.cos(pp.a), z: Math.sin(pp.a) };
+      var pa = player.a;
+      var px = Math.cos(pa) * (R + player.lat), pz = Math.sin(pa) * (R + player.lat);
+      var fwd = { x: -Math.sin(pa), z: Math.cos(pa) }, side = { x: Math.cos(pa), z: Math.sin(pa) };
       var out = [];
       for (var i = 0; i < traffic.length; i++) {
         var t = traffic[i];
@@ -6972,10 +6976,10 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
         var tx = Math.cos(t.a) * (R + t.lat), tz = Math.sin(t.a) * (R + t.lat);
         var dx = tx - px, dz = tz - pz;
         var df = dx * fwd.x + dz * fwd.z, ds = dx * side.x + dz * side.z;
-        out.push({ k: t.kindName, a: +t.a.toFixed(4), lat: +t.lat.toFixed(2), dir: t.dir, len: t.len, wid: t.wid, spd: +t.spd.toFixed(1), fixed: !!t.fixed, df: +df.toFixed(2), ds: +ds.toFixed(2) });
+        out.push({ k: t.kindName, a: +(t.a || 0).toFixed(4), lat: +(t.lat || 0).toFixed(2), dir: t.dir, len: t.len, wid: t.wid, spd: +(t.spd || 0).toFixed(1), fixed: !!t.fixed, df: +df.toFixed(2), ds: +ds.toFixed(2) });
         if (out.length > 5) break;
       }
-      return { playerLat: +player.lat.toFixed(2), a: +pp.a.toFixed(4), hp: Math.round(player.hp), cars: out };
+      return { playerLat: +player.lat.toFixed(2), a: +pa.toFixed(4), hp: Math.round(player.hp), spd: +player.speed.toFixed(1), cars: out };
     },
     near: function (kind, gapM, dlat) {
       for (var i = 0; i < traffic.length; i++) {
@@ -6983,8 +6987,8 @@ window.__SOUQ = {id:'image-7aec236a', aspect:2.0588, src:'data:image/webp;base64
         if (t.kindName !== kind || !t.mesh) continue;
         var pp = playerPose();
         t.dir = 1; t.fixed = true; t.spd = 0; t.baseSpd = 0;
-        t.a = (pp.a + gapM / R + TAU) % TAU;
-        t.lat = pp.lat + (dlat || 0); t.lane = t.lat;
+        t.a = (player.a + gapM / R + TAU) % TAU;
+        t.lat = player.lat + (dlat || 0); t.lane = t.lat;
         return true;
       }
       return false;
