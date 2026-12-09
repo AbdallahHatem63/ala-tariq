@@ -201,8 +201,9 @@ kbd{background:#fff;border:1px solid #d8d3c6;border-bottom-width:2px;border-radi
 .m-item button.own{background:#2fbf5e;color:#fff}
 .m-item button[disabled]{opacity:.5}
 .m-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.crd-url{direction:ltr;text-align:left;unicode-bidi:embed;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.45;color:#4b5563;margin-top:5px;overflow-wrap:anywhere;word-break:break-word;letter-spacing:-.15px}
 .m-sheet-in h3{margin:0 0 6px;font-size:21px;color:#111}
-.m-sheet-in .hint{font-size:12px;color:#6b7280;margin:0 0 8px;line-height:1.6}
+.m-sheet-in .hint{font-size:13px;color:#5b6270;margin:0 0 8px;line-height:1.65}
 .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
 .sw{height:50px;border-radius:12px;border:3px solid #d8d3c6;cursor:pointer;position:relative}
 .sw.on{border-color:#f5c518;box-shadow:0 0 0 3px rgba(245,197,24,.35)}
@@ -8048,13 +8049,13 @@ window.__SND={"eng_lo":"UklGRipuAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQZu
       h += '<div class="m-item" style="display:block;text-align:right">' +
         '<div style="font-weight:800">' + x.n + '</div>' +
         '<div style="font-size:12px;opacity:.8;margin-top:4px">المؤلف: ' + x.a + ' · الرخصة: ' + x.l + '</div>' +
-        '<div style="font-size:11px;opacity:.7;margin-top:4px;direction:ltr;word-break:break-all">' + x.u + '</div>' +
+        '<div class="crd-url">' + x.u + '</div>' +
         '</div>';
     });
     h += '</div>';
     h += '<div class="m-item" style="display:block;text-align:right"><div style="font-weight:800">ع طريق</div>' +
       '<div style="font-size:12px;opacity:.8;margin-top:4px">لعبة سواقة مصرية — كود وفن من عندنا. الطريق دايمًا قدامك.</div></div>';
-    openModal('عن اللعبة', 'شكرًا لكل اللي ساهم بأصوات حرة.', h);
+    openModal('عن اللعبة', 'الأصوات دي مسجّلة ومجانية الاستخدام، والحقوق لأصحابها. شكرًا لهم.', h);
   }
 
   function openSettings() {
