@@ -1,0 +1,1 @@
+window.__peopleArt=[{url:'assets/people/man_galabeya.webp'},{url:'assets/people/man_shirt.webp'},{url:'assets/people/officer.webp'},{url:'assets/people/woman_hijab.webp'},{url:'assets/people/youth_cap.webp'}];
